@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11182A">
+  <title>Rakit PC Simulator</title>
+  <meta name="description" content="Simulasi rakit PC, cek kompatibilitas komponen, simpan rakitan, dan panduan perawatan PC.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <img class="logo" src="assets/logo.png" alt="Logo Rakit PC" width="64" height="64">
+      <div>
+        <h1 class="title">RAKIT PC SIMULATOR</h1>
+        <p class="subtitle">Simulasi rakitan, cek kompatibilitas &amp; panduan perawatan PC</p>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" role="tab" data-tab="rakit" aria-selected="true">Rakit PC</button>
+      <button class="tab" role="tab" data-tab="tersimpan" aria-selected="false">Tersimpan <span id="savedCount" class="count">0</span></button>
+      <button class="tab" role="tab" data-tab="perawatan" aria-selected="false">Perawatan</button>
+    </nav>
+
+    <!-- TAB: RAKIT PC -->
+    <main id="tab-rakit" class="panel">
+      <section class="card card-gradient">
+        <div class="total" id="totalHarga">Total: Rp0</div>
+        <div class="muted" id="totalDaya"></div>
+        <div class="status" id="status"></div>
+      </section>
+
+      <h2 class="section-title">Pilih Paket Rakitan</h2>
+      <div class="presets">
+        <button class="preset preset-biasa" id="presetBiasa" type="button">
+          <strong>Spek Biasa</strong><span id="priceBiasa"></span>
+        </button>
+        <button class="preset preset-luar" id="presetLuar" type="button">
+          <strong>Spek Luar Biasa</strong><span id="priceLuar"></span>
+        </button>
+      </div>
+
+      <div id="selectors"></div>
+
+      <section class="card card-cyan">
+        <h2 class="card-title cyan">Simpan ke Database</h2>
+        <label class="field">
+          <span>Nama rakitan (opsional)</span>
+          <input type="text" id="namaRakitan" maxlength="60" placeholder="mis. PC Kuliah">
+        </label>
+        <button class="btn btn-green" id="btnSimpan" type="button">Simpan Rakitan</button>
+      </section>
+
+      <button class="btn btn-gradient" id="btnSalin" type="button">Salin Spesifikasi Rakitan</button>
+    </main>
+
+    <!-- TAB: TERSIMPAN -->
+    <main id="tab-tersimpan" class="panel" hidden>
+      <div id="savedList"></div>
+    </main>
+
+    <!-- TAB: PERAWATAN -->
+    <main id="tab-perawatan" class="panel" hidden>
+      <div id="careList"></div>
+    </main>
+
+    <footer class="footer">Rakit PC Simulator &middot; rakitan tersimpan di browser Anda (localStorage)</footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
